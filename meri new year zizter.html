@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Delivery for Twin! 🥳💛</title>
+<style>
+@import url('https://googleapis.com');
+*{box-sizing:border-box}
+body{margin:0;padding:15px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#fff3b0 0%,#ffd6e0 50%,#ffea9f 100%);font-family:'Fredoka','Comic Sans MS',cursive,sans-serif;overflow:hidden;text-align:center}
+.bg-float{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.floater{position:absolute;bottom:-50px;font-size:24px;animation:floatUp 6s linear infinite;opacity:.75}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:.85}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.container{position:relative;z-index:10;background:rgba(255,255,255,.95);padding:32px 24px;border-radius:30px;box-shadow:0 15px 35px rgba(255,179,71,.35);border:4px solid #ffd166;max-width:460px;width:100%;max-height:88vh;overflow-y:auto}
+.cute-character{font-size:70px;display:inline-block;animation:wiggle 2s infinite;margin-bottom:8px}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+h1{color:#f77f00;font-size:1.6rem;margin:8px 0 14px;line-height:1.3}
+p{color:#4a4e69;font-size:1.03rem;line-height:1.6;margin-bottom:14px;text-align:left}
+.center-text{text-align:center}
+.page-indicator{font-size:.85rem;font-weight:700;color:#f77f00;background:#fff3b0;display:inline-block;padding:4px 14px;border-radius:20px;margin-bottom:10px}
+.btn-group{margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;min-height:48px}
+button{font-family:'Fredoka',sans-serif;font-size:1rem;font-weight:600;padding:12px 24px;border:none;border-radius:50px;cursor:pointer;transition:transform .2s,background .2s}
+.btn-primary{background:linear-gradient(135deg,#ffb703,#fb8500);color:#fff;box-shadow:0 6px 15px rgba(251,133,0,.35)}
+.btn-primary:hover{transform:scale(1.06)}
+.btn-secondary{background:#f0efeb;color:#6c757d}
+.btn-no{background:#ffe5ec;color:#ff4d6d;position:relative}
+.btn-scare{background:#2b2d42;color:#ff4d6d;border:2px dashed #ff4d6d;margin-top:10px;width:100%}
+.shake-anim{animation:btnShake .3s ease-in-out}
+@keyframes btnShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.page{display:none;animation:popIn .45s cubic-bezier(.175,.885,.32,1.275) forwards}
+.page.active{display:block}
+.secret-message-box{display:none;margin-top:20px;background:#fff0f3;border:3px dashed #ff4d6d;border-radius:20px;padding:20px 18px;animation:popIn .4s ease forwards}
+.secret-message-box h2{color:#ff4d6d;font-size:1.25rem;margin:0 0 12px;text-align:center}
+.secret-message-box p{color:#590d22;font-size:.98rem;line-height:1.6;margin-bottom:12px;text-align:left}
+.secret-message-box p:last-child{margin-bottom:0;text-align:center;font-weight:700;color:#c9184a}
+.signature{margin-top:18px;font-weight:700;color:#fb8500;font-size:1.1rem;text-align:center;background:#fff8d6;padding:12px;border-radius:16px;border:2px dashed #ffb703}
+@keyframes popIn{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:20}
+</style>
+</head>
+<body>
+<div class="bg-float" id="bg-float"></div>
+<canvas id="confetti"></canvas>
+<div class="container">
+<div class="page active" id="page-0">
+<div class="cute-character">🧸💌</div>
+<h1>Special Scandal ito don't open!! 💛</h1>
+<p class="center-text">Warning: Contains extreme levels of kakornihan, kagaguhan, karumaldumal, and 2/10 letter writing skills. wag mo na buksan</p>
+<div class="btn-group">
+<button class="btn-primary" onclick="goToPage(1,true)">Open na! 🥳✨</button>
+<button class="btn-no" id="no-btn" onmouseover="dodgeButton()" onclick="dodgeButton()">Ayoko 🙈</button>
+</div>
+</div>
+<div class="page" id="page-1">
+<div class="page-indicator">Page 1 of 4 • kabanata 1</div>
+<div class="cute-character">🥳💛</div>
+<h1>HAPPY NEW YEAR, SISTER!!</h1>
+<p>THANK YOU FOR BEING A PART OF MY LIFE, LIKE LITERALLY WHAT WOULD I DO WITHOUT YOU 😭</p>
+<p>I still don't know what would've happened if I didn't risk my entire aura, reputation, and remaining braincells just to send <strong>"why u still up cuh"</strong> at exactly <strong>12:47 on November 1, 2026</strong> LIKE HELLO?? tapos tutulugan kona sana pero inaccept moko loko k.</p>
+<div class="btn-group">
+<button class="btn-primary" onclick="goToPage(2,false)">Next Page 👉</button>
+</div>
+</div>
+<div class="page" id="page-2">
+<div class="page-indicator">Page 2 of 4 • kabanata 2 </div>
+<div class="cute-character">👯‍♀️🤑</div>
+<h1> Hays im so goated 😎</h1>
+<p>Anyways, I am beri beri beri thankful kapatid kasi finally may kalaro na ulit ako sa buhay and I see a female version of <strong>Zyan Arldrej M. Suba</strong>. Ever since naging twins tayo, I swear I've never felt lonely. Thank you for matching my kalokohan, tolerating my kabugukan, and willingly participating in whatever na criminal side quests na ginagawa naten 🤑</p>
+<p>AND JUST SO U KNOW, KAKAMPI MO AKO KAHIT ANO PA YAN, MAPA TAMA KA MAN O MALI HAHAHA 😭 I ALWAYS GOT UR BACK, SISTER. (pero pag sobrang mali na, edi sabay tayong mag-isip ng excuse, WALANG SISIHAN NIGHER 😡)</p>
+<div class="btn-group">
+<button class="btn-secondary" onclick="goToPage(1,false)">👈 Back</button>
+<button class="btn-primary" onclick="goToPage(3,false)">Next Page 👉</button>
+</div>
+</div>
+<div class="page" id="page-3">
+<div class="page-indicator">Page 3 of 4 • kabanata 3 </div>
+<div class="cute-character">💸🍜</div>
+<h1>basta basahin mo nlg</h1>
+<p>Yaan mo, balang araw makakahanap ka rin ng afam mo, tapos peperahan mo, tapos papaldo tayo, TAPOS MARAMI NA TAYONG PERA, TAPOS TAPOS TAPOS YEHEYYY WE RICH 💸 HAHAHAHA.</p>
+<p>I hope this year is gonna be mabait to us and sana pag nagkabebe ka na, DI MO AKO IIWAN 😒 tapos sana ayusin mo na rin mga bad habits mo like for example <strong>EATING TOO MANY BULDAK BRO 😢🙏🏻</strong> HAHAHAHAHA. Tapos basta, magsasabi ka lagi sa akin if may problem ka, kahit naman di ako makatulong at least nakikinig ako 😎 and if need mo ng kakampi, yk u got me homie, we finna eliminate sino nang-aaway sayo 😈</p>
+<div class="btn-group">
+<button class="btn-secondary" onclick="goToPage(2,false)">👈 Back</button>
+<button class="btn-primary" onclick="goToPage(4,true)">Final Page 🎉</button>
+</div>
+</div>
+<div class="page" id="page-4">
+<div class="page-indicator">Page 4 of 4 • kabanata 4 </div>
+<div class="cute-character">🫂💛</div>
+<h1>HAPPY NEW YEAR AKING KAPATID!!</h1>
+<p>STAY ALIVE AND KEEP BEING MY TWIN, WE HAVE MORE KATARANTADUHAN NA GAGAWEN MEN TSAKA UNG MGA BAGAY NA IKASISIRA NG BUHAY NATEN WOOOOOO, HAPPY NEW YEAR AKING KAPATID HUEHEYEHEHEHEYEHUEHE!! 🫂💛</p>
+<p>oo na lam ko ampanget ko gumawa, di man ako sanay gumanto 😢 tas sabi mo pa u liek letters potaena feel ko 2/10 itong aking ginawa. <strong>WAG MO TO LEAK LOKO K.</strong><br>OKAY OKAY MERI NEW YEAR WOOOHHH</p>
+<div class="signature">Sincerely, The MORE goated twin 🐐✨</div>
+<div class="secret-message-box" id="jumpscare-message">
+<h2>BOO!! REAL JUMPSCARE 💀💌</h2>
+<p>Hello zizter,,,</p>
+<p>Hays, I lied. I still like you hanggang ngayon. I just had to hide it again to protect our twinship HAHAHA. Sometimes I even wonder, what if I actually had a chance? Huhu.</p>
+<p>I know we can't be together, and I've already accepted that, but I just wanted to let you know how I truly feel. I don't expect anything to change between us. I just wanted to be honest with you, even just this once.</p>
+<p>Ever since you're single again, I've been dreaming about you consistently, almost every day, even during my naps huhu. I don't even know why, but I guess my mind keeps finding its way back to you kahit pilit kong tinatago.</p>
+<p>I just don't know why I can't seem to move on. I'd always say na naka-move on na ako, na wala na akong nararamdaman, but at the end of the day, I still like you. I guess some feelings just don't disappear as easily as we want them to.</p>
+<p>Don't worry, it doesn't bother me whenever you start liking someone else. In fact, I'd even support you guys if things ever work out between you. I genuinely want to see you happy, even if that means seeing you find happiness with someone else. After all, your happiness will always matter to me.</p>
+<p>But despite all that, I'm really thankful na I still have you as my No. 1 best friend. I'm genuinely so happy that you're part of my life because I have someone to look up to, someone who inspires me to be better. You're my why, hehe.</p>
+<p>I really hope this year brings you so much happiness, peace, and countless reasons to smile. Sana ma-achieve mo lahat ng goals mo this year, and may you always find yourself surrounded by people who genuinely care for you. I hope life becomes kinder to you, that your worries become lighter, and that you'll never lose the beautiful person that you are. You deserve all the good things coming your way, sister. I'll always be rooting for you, even from the sidelines. ❤️</p>
+<p>That's all. I really hope this doesn't make things awkward between us or bother you in any way. I just wanted to let out what's been sitting inside my chest for so long, and I had to wait until this day to finally say it.</p>
+<p>No pressure, no expectations. I just wanted to be honest with you, at least once.</p>
+<p>Please always take care of yourself, okay? And if you ever need help with anything, I'm always here. I'll help you as much as I can, whenever I can.</p>
+<p>Happy New Year, Alexa hehe. ❤️</p>
+<p>And lastly, I miss you.</p>
+</div>
+<div class="btn-group">
+<button class="btn-secondary" onclick="goToPage(3,false)">👈 Back</button>
+<button class="btn-primary" onclick="launchConfetti()">More Confetti!! 🎊</button>
+<button class="btn-scare" id="scare-btn" onclick="handleJumpscareClick()">Click for jumpscare 💀</button>
+</div>
+</div>
+</div>
+<script>
+const floatContainer=document.getElementById('bg-float'),icons=['💛','🥳','✨','🧸','💸','🎉','🌸'];
+setInterval(()=>{const item=document.createElement('div');item.classList.add('floater');item.innerText=icons[Math.floor(Math.random()*icons.length)];item.style.left=Math.random()*100+'vw';item.style.animationDuration=(Math.random()*3+4)+'s';floatContainer.appendChild(item);setTimeout(()=>item.remove(),7000)},450);
+function dodgeButton(){const noBtn=document.getElementById('no-btn');noBtn.style.transform=`translate(${(Math.random()-.5)*160}px, ${(Math.random()-.5)*100}px)`}
+function goToPage(pageNum,triggerConfetti){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+pageNum).classList.add('active');document.querySelector('.container').scrollTop=0;if(triggerConfetti)launchConfetti()}
+let scareClicks=0;
+function handleJumpscareClick(){scareClicks++;const btn=document.getElementById('scare-btn');btn.classList.remove('shake-anim');void btn.offsetWidth;btn.classList.add('shake-anim');if(scareClicks===1){btn.innerText="wag pls 👀";btn.style.background="#3d1e26"}else if(scareClicks===2){btn.innerText="MASISIRA ANG BUHAY MO ⚠️";btn.style.background="#6b1426";btn.style.color="#fff"}else if(scareClicks>=3){playScareSound();launchConfetti();const secretBox=document.getElementById('jumpscare-message');secretBox.style.display='block';secretBox.scrollIntoView({behavior:'smooth',block:'start'});btn.style.display='none'}}
+function playScareSound(){try{const audioCtx=new(window.AudioContext||window.webkitAudioContext)(),osc1=audioCtx.createOscillator(),osc2=audioCtx.createOscillator(),gain=audioCtx.createGain();osc1.type='sawtooth';osc2.type='square';osc1.frequency.setValueAtTime(140,audioCtx.currentTime);osc1.frequency.exponentialRampToValueAtTime(950,audioCtx.currentTime+.15);osc1.frequency.exponentialRampToValueAtTime(180,audioCtx.currentTime+1.1);osc2.frequency.setValueAtTime(155,audioCtx.currentTime);osc2.frequency.exponentialRampToValueAtTime(1100,audioCtx.currentTime+.2);osc2.frequency.exponentialRampToValueAtTime(120,audioCtx.currentTime+1.1);gain.gain.setValueAtTime(.9,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.01,audioCtx.currentTime+1.2);osc1.connect(gain);osc2.connect(gain);gain.connect(audioCtx.destination);osc1.start();osc2.start();osc1.stop(audioCtx.currentTime+1.2);osc2.stop(audioCtx.currentTime+1.2)}catch(e){}}
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;let confettiPieces=[];const colors=['#ffb703','#fb8500','#ff758f','#ffd166','#a0c4ff','#bdb2ff'];
+function launchConfetti(){const wasEmpty=confettiPieces.length===0;for(let i=0;i<120;i++){confettiPieces.push({x:canvas.width/2,y:canvas.height/2,vx:(Math.random()-.5)*18,vy:(Math.random()-.5)*18-5,size:Math.random()*9+5,color:colors[Math.floor(Math.random()*colors.length)],gravity:.25})}if(wasEmpty)animateConfetti()}
+function animateConfetti(){ctx.clearRect(0,0,canvas.width,canvas.height);confettiPieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size/2,0,Math.PI*2);ctx.fill()});confettiPieces=confettiPieces.filter(p=>p.y<canvas.height+50);if(confettiPieces.length>0)requestAnimationFrame(animateConfetti)}
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
+</script>
+</body>
+</html>
